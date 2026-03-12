@@ -1,0 +1,74 @@
+.menu-trigger {
+  background: none;
+  border: none;
+  cursor: none; 
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2001; /* Acima do overlay */
+  padding: 10px;
+}
+
+.line {
+  width: 24px;
+  height: 1.5px;
+  background-color: #1a1a1a;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+}
+
+/* Transformação para o "X" */
+.is-active .line:nth-child(1) {
+  transform: translateY(4px) rotate(45deg);
+}
+.is-active .line:nth-child(2) {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #e9e6de; /* O mesmo bege do seu site */
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 10vw;
+  pointer-events: all;
+}
+
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  overflow: hidden; /* Importante para a animação de "revelar" */
+}
+
+.menu-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  opacity: 0.4;
+}
+
+.menu-link {
+  font-size: clamp(3rem, 8vw, 6rem);
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transition: opacity 0.3s;
+}
+
+.menu-link:hover {
+  opacity: 0.5;
+  font-style: italic; /* Toque de design Sharl-ee */
+}

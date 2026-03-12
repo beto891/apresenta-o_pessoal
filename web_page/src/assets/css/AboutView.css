@@ -1,0 +1,90 @@
+.about-section {
+  padding: 30px 10vw 100px;
+  min-height: 100vh;
+  background-color: #e9e6de;
+}
+
+.about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  max-width: 900px;
+  margin-bottom: 100px;
+  letter-spacing: -0.02em;
+}
+
+.about-title .italic {
+  font-style: italic;
+  font-family: serif; /* Dá o contraste clássico do Sharl-ee */
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: flex-start;
+}
+
+.portrait-wrapper {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e9e6de;
+  clip-path: inset(0 0 0 0); /* Pronto para animação de reveal */
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.8s ease;
+}
+
+.portrait-wrapper:hover .portrait-img {
+  filter: grayscale(0%);
+}
+
+.bio-intro {
+  font-size: 1.8rem;
+  line-height: 1.4;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+}
+
+.bio-details {
+  font-size: 1rem;
+  line-height: 1.8;
+  opacity: 0.7;
+  max-width: 450px;
+  margin-bottom: 60px;
+}
+
+.services-list {
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-top: 30px;
+}
+
+.service-item {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 20px;
+}
+
+.service-item span {
+  opacity: 0.3;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .about-content { grid-template-columns: 1fr; }
+  .about-title { margin-bottom: 50px; }
+}

@@ -1,0 +1,135 @@
+/* 1. Reset e Comportamento de Scroll */
+html {
+  scrollbar-gutter: stable; 
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+/* 2. Wrapper Principal */
+.app-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 1;
+  background: transparent;
+}
+
+/* 3. Background Animado (Corrigido Pointer-Events) */
+.gradient-bg {
+  width: 100vw; 
+  height: 100vh;
+  position: fixed; 
+  top: 0; 
+  left: 0;
+  z-index: -1;
+  background: #fdfaf7;
+  overflow: hidden;
+  pointer-events: none; /* Garante que o BG não intercepte cliques do mouse */
+}
+
+.g1 {
+  position: absolute;
+  background: radial-gradient(circle at center, rgba(18, 113, 255, 0.2) 0, rgba(18, 113, 255, 0) 50%) no-repeat;
+  width: 80%; 
+  height: 80%;
+  top: 10%; 
+  left: 10%;
+  filter: blur(40px);
+  animation: moveInCircle 20s ease infinite;
+}
+
+@keyframes moveInCircle {
+  0% { transform: translateY(-10%) translateX(10%); }
+  50% { transform: translateY(10%) translateX(-10%); }
+  100% { transform: translateY(-10%) translateX(10%); }
+}
+
+/* 4. Tipografia e Base */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1a1a1a;
+  background-color: #fdfaf7;
+}
+
+main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex; /* Adicionado para facilitar centralização */
+  flex-direction: column;
+}
+
+/* Container específico para a Home não desalinhar */
+.hero-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 5vw;
+  box-sizing: border-box;
+}
+
+/* 6. Navbar Minimalista */
+.navbar-minimal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 2.5rem 5vw; 
+  z-index: 1000;
+  background: transparent;
+  box-sizing: border-box; 
+  pointer-events: none; /* Permite clicar no que está atrás da barra invisível */
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; 
+  pointer-events: auto; /* Devolve o clique para os itens da nav */
+}
+
+.nav-link-custom {
+  white-space: nowrap; 
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  color: #1a1a1a;
+  opacity: 0.6;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-custom:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* 7. Responsividade */
+@media (max-width: 768px) {
+  .navbar-minimal {
+    padding: 1.5rem 2rem;
+  }
+  .nav-links {
+    gap: 1.5rem;
+  }
+}

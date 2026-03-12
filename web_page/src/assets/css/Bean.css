@@ -1,0 +1,51 @@
+.app-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Fica atrás de todo o conteúdo */
+  overflow: hidden;
+}
+
+/* O seu gradiente base */
+.gradient-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ebe9e4 0%, #d8d3c9 100%); /* Exemplo */
+}
+
+.beans-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* Não interfere nos cliques */
+}
+
+.bean {
+  position: absolute;
+  width: 60vw; /* Tamanho grande */
+  height: 60vw;
+  opacity: 0.6; /* Suave */
+  filter: blur(80px); /* O segredo do efeito fundido */
+  mix-blend-mode: soft-light; /* Ou multiply/overlay, teste qual fica melhor com suas cores */
+  will-change: transform; /* Performance */
+}
+
+/* Estilos individuais de cor e posição inicial */
+.bean-1 {
+  fill: #e8d5c4; /* Tom pastel 1 */
+  top: -10%;
+  left: -10%;
+}
+
+.bean-2 {
+  fill: #d1e0d7; /* Tom pastel 2 */
+  bottom: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+}

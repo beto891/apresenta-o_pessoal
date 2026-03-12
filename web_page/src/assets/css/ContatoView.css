@@ -1,0 +1,111 @@
+.contact-section {
+  padding: 50px 10vw 100px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.contact-main-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 80px;
+  max-width: 800px;
+}
+
+.contact-main-title .italic {
+  font-family: serif;
+  font-style: italic;
+}
+
+/* O Link de Email */
+.email-wrapper {
+  margin-bottom: 120px;
+  position: relative;
+}
+
+.big-email {
+  font-size: clamp(2.5rem, 5vw, 6.5rem);
+  font-weight: 600;
+  color: #1a1a1a;
+  text-decoration: none;
+  display: inline-block;
+  letter-spacing: -0.03em;
+  transition: opacity 0.4s ease;
+  position: relative;
+}
+
+.big-email .arrow {
+  font-size: 0.5em;
+  vertical-align: middle;
+  margin-left: 20px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+}
+
+.big-email:hover {
+  opacity: 0.6;
+}
+
+.big-email:hover .arrow {
+  transform: translate(15px, -15px);
+}
+
+/* Colunas do Rodapé */
+.contact-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 50px;
+  border-top: 1px solid rgba(0, 0, 0, 0.219);
+  padding-top: 50px;
+}
+
+.col-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 1.1rem;
+  transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover {
+  opacity: 0.5;
+}
+
+.timezone {
+  font-size: 0.8rem;
+  opacity: 0.5;
+}

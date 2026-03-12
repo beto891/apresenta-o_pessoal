@@ -1,0 +1,26 @@
+:root {
+  --bg-color: #fdfaf7; /* Cor de papel clara */
+  --text-color: #1a1a1a;
+  --accent-color: #555;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+body, html{
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+}
+
+/* Garante que o Bootstrap não force fundo escuro */
+.app-wrapper {
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
